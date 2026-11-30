@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fffdf7" />
+    <title>Bookit — Groceries, ready when you are</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="features.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Bookit home"><span class="brand-mark">b</span><span>bookit<span class="brand-dot">.</span></span></a>
+      <button class="delivery" id="deliveryButton"><span class="pin">⌖</span><span><small>Delivering to</small><strong>Home · Bengaluru</strong></span><span class="chevron">⌄</span></button>
+      <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Search for atta, milk, chocolate..." autocomplete="off" /><kbd>⌘ K</kbd></label>
+      <button class="account" id="accountButton"><span class="user-icon">♙</span><span>Sign in</span></button>
+      <button class="header-link" id="savedButton" title="Saved items">♡ <span>Saved</span></button>
+      <button class="header-link" id="ordersButton" title="Your orders">◷ <span>Orders</span></button>
+      <button class="cart-button" id="cartButton"><span class="cart-icon">▱</span><span>Cart</span><b id="cartBadge">0</b></button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><i></i> THE NEIGHBOURHOOD PANTRY</div><h1>Good food, right<br /><em>when you need it.</em></h1><p>Everyday essentials and little treats, brought to your door.</p><button class="primary-button" id="shopNow">Shop groceries <span>→</span></button><div class="hero-points"><span>✦ Fresh picks</span><span>·</span><span>Easy returns</span><span>·</span><span>Thoughtfully packed</span></div></div>
+        <div class="hero-art"><div class="sun"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="basket"><div class="basket-handle"></div><div class="basket-items"><span>🥑</span><span>🥖</span><span>🥛</span><span>🍅</span><span>🥬</span></div><div class="basket-body"><div></div></div></div><div class="floating-note note-fresh">✿ &nbsp; picked fresh</div><div class="floating-note note-time">At your door<br /><strong>in a little while</strong></div><span class="sparkle s1">✳</span><span class="sparkle s2">✦</span></div>
+      </section>
+      <section class="quick-links" aria-label="Shop by need"><button data-filter="all" class="quick-card active"><span class="quick-emoji">🛍️</span><span><b>All groceries</b><small>The whole pantry</small></span><span class="arrow">↗</span></button><button data-filter="Fresh produce" class="quick-card"><span class="quick-emoji">🥑</span><span><b>Fresh produce</b><small>Good things, daily</small></span><span class="arrow">↗</span></button><button data-filter="Dairy & breakfast" class="quick-card"><span class="quick-emoji">🥛</span><span><b>Breakfast</b><small>Start on a good note</small></span><span class="arrow">↗</span></button><button data-filter="Snacks & treats" class="quick-card"><span class="quick-emoji">🍪</span><span><b>Snacks & treats</b><small>A little something</small></span><span class="arrow">↗</span></button><button class="quick-card recipe-shortcut" id="recipeShortcut"><span class="quick-emoji">🍲</span><span><b>Cook something</b><small>Shop a recipe</small></span><span class="arrow">↗</span></button></section>
+      <section class="section category-section"><div class="section-heading"><div><div class="eyebrow muted">A LITTLE OF EVERYTHING</div><h2>Shop by category</h2></div><button class="text-button" id="viewAllCategories">View all <span>→</span></button></div><div class="category-grid" id="categoryGrid"></div></section>
+      <section class="recipe-section" id="recipes"><div class="recipe-heading"><div><div class="eyebrow light">DINNER, SORTED</div><h2>What sounds good?</h2><p>Pick a recipe. We’ll gather the ingredients.</p></div><div class="recipe-count"><span>✳</span><b>Less planning,<br />more cooking.</b></div></div><div class="recipe-grid" id="recipeGrid"></div></section>
+      <section class="section products-section" id="products"><div class="section-heading product-heading"><div><div class="eyebrow muted">GOOD THINGS FOR YOUR HOME</div><h2 id="productsTitle">Popular right now</h2></div><div class="product-controls"><label class="sort-control">Sort by <select id="sortSelect"><option value="popular">Popular</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label><button class="view-toggle" title="Grid view">▦</button></div></div><div class="active-filters" id="activeFilters"></div><div class="product-grid" id="productGrid"></div></section>
+      <section class="newsletter"><span class="newsletter-icon">✿</span><div><h2>A nicer kind of grocery run.</h2><p>Get seasonal picks, easy recipes and pantry inspiration in your inbox.</p></div><form id="newsletterForm"><input type="email" placeholder="Your email address" required /><button type="submit">Count me in <span>→</span></button></form></section>
+    </main>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">b</span><span>bookit<span class="brand-dot">.</span></span></a><span>Good food, good days.</span><span>© 2026 Bookit</span></footer>
+    <div class="scrim" id="scrim"></div><aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart"><div class="drawer-header"><div><div class="eyebrow muted">YOUR GOOD THINGS</div><h2>Your cart <span id="cartCountText">(0)</span></h2></div><button class="close-button" id="closeCart" aria-label="Close cart">×</button></div><div id="cartContent" class="cart-content"></div><div class="cart-footer" id="cartFooter"></div></aside>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-layer" id="modalLayer"><section class="modal" id="modalContent"></section></div>
+    <script src="app.js"></script>
+    <script src="features.js"></script>
+  </body>
+</html>
